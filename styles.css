@@ -1,0 +1,331 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #000000, #111111, #1a1a1a);
+  color: #fff;
+  overflow-x: hidden;
+}
+
+/* Container */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* Hero Section */
+.hero {
+  position: relative;
+  height: 100vh;
+  background: linear-gradient(135deg, #000, #111);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.church-logo {
+  width: 120px;
+  height: auto;
+  display: block;
+  margin: 0 auto 20px;
+}
+
+.hero-title {
+  font-size: 4rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  position: relative;
+  display: inline-block;
+}
+
+/* ✨ Glowing Underline Animation */
+.hero-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  width: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #ffb400, #ffea00, #ffb400);
+  border-radius: 2px;
+  box-shadow: 0 0 15px #ffb400;
+  animation: glowingLine 3s infinite ease-in-out;
+}
+
+/* Keyframes for glowing line */
+@keyframes glowingLine {
+  0% {
+    width: 0;
+    opacity: 0.5;
+    box-shadow: 0 0 5px #ffb400;
+  }
+  50% {
+    width: 100%;
+    opacity: 1;
+    box-shadow: 0 0 15px #ffb400, 0 0 25px #ffea00;
+  }
+  100% {
+    width: 0;
+    opacity: 0.5;
+    box-shadow: 0 0 5px #ffb400;
+  }
+}
+
+.hero-subtitle {
+  font-size: 1.2rem;
+  opacity: 0.8;
+  margin-bottom: 20px;
+}
+
+.cta-button {
+  padding: 12px 25px;
+  background: #ffb400;
+  border: none;
+  border-radius: 25px;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.cta-button:hover {
+  background: #ffd966;
+}
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 30px;
+  font-size: 2rem;
+  animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(10px); }
+}
+
+/* Upload Section */
+.upload-section {
+  padding: 80px 0;
+  text-align: center;
+  background: #0d0d0d;
+}
+
+.section-title {
+  font-size: 2rem;
+  margin-bottom: 40px;
+}
+
+.upload-area {
+  border: 2px dashed #666;
+  border-radius: 15px;
+  padding: 50px;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.upload-area:hover,
+.upload-area.drag-over {
+  border-color: #ffb400;
+  background: rgba(255, 180, 0, 0.05);
+}
+
+.upload-icon {
+  width: 60px;
+  height: 60px;
+  stroke: #ffb400;
+}
+
+.upload-text {
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.upload-subtext {
+  font-size: 0.9rem;
+  opacity: 0.6;
+}
+
+/* Upload All Button */
+.upload-all-btn {
+  margin-top: 30px;
+  background: #ffb400;
+  color: #000;
+  border: none;
+  padding: 12px 30px;
+  font-weight: 600;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.upload-all-btn:hover {
+  background: #ffd966;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Gallery */
+.gallery-section {
+  padding: 80px 0;
+  text-align: center;
+  background: #000;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+  transition: transform 0.3s ease;
+}
+
+.gallery-item:hover {
+  transform: scale(1.05);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+
+.delete-btn {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  border: none;
+  color: white;
+  font-size: 20px;
+  border-radius: 50%;
+  cursor: pointer;
+  padding: 2px 8px;
+  transition: 0.3s;
+}
+
+.delete-btn:hover {
+  background: rgba(255, 0, 0, 0.8);
+}
+
+/* Empty State */
+.empty-state {
+  margin-top: 40px;
+  opacity: 0.7;
+}
+
+.empty-state svg {
+  width: 60px;
+  height: 60px;
+  stroke: #ffb400;
+  margin-bottom: 10px;
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.9);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.modal.active {
+  display: flex;
+}
+
+.modal-content {
+  width: 600px;
+  height: 600px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* crops slightly for uniformity */
+  border-radius: 10px;
+  transition: opacity 0.3s ease;
+}
+
+.modal-close {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 35px;
+  cursor: pointer;
+}
+
+.modal-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, 0.1);
+  border: none;
+  color: #fff;
+  font-size: 40px;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.modal-prev {
+  left: 30px;
+}
+
+.modal-next {
+  right: 30px;
+}
+
+.modal-nav:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
